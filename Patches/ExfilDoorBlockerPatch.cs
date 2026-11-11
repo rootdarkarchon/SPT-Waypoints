@@ -35,7 +35,7 @@ namespace DrakiaXYZ.Waypoints.Patches
                 {
                     NavMeshObstacle navMeshObstacle = collider.gameObject.AddComponent<NavMeshObstacle>();
                     navMeshObstacle.size = collider.bounds.size;
-                    navMeshObstacle.carving = true;
+                    navMeshObstacle.enabled = navMeshObstacle.carving = true;
                     navMeshObstacles.Add(navMeshObstacle);
                 }
 
@@ -44,11 +44,11 @@ namespace DrakiaXYZ.Waypoints.Patches
                 {
                     if (door.OpenStatus.Contains(point.Status))
                     {
-                        navMeshObstacles.ExecuteForEach(obstacle => obstacle.carving = false);
+                        navMeshObstacles.ExecuteForEach(obstacle => obstacle.enabled = obstacle.carving = false);
                     }
                     else
                     {
-                        navMeshObstacles.ExecuteForEach(obstacle => obstacle.carving = true);
+                        navMeshObstacles.ExecuteForEach(obstacle => obstacle.enabled = obstacle.carving = true);
                     }
                 };
             });

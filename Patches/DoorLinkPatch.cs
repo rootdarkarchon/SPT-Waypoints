@@ -19,6 +19,8 @@ namespace DrakiaXYZ.Waypoints.Patches
         [PatchPostfix]
         public static void PatchPostfix(BotsController __instance)
         {
+            DoorLinkCarverState.Reset();
+
             var aiDoorsHolder = Object.FindObjectOfType<AIDoorsHolder>();
             var doorsController = BotDoorsController.CreateOrFind(false);
 
@@ -63,6 +65,9 @@ namespace DrakiaXYZ.Waypoints.Patches
                 navMeshDoorLink.Init(__instance);
                 navMeshDoorLink.SetDoor(door, true);
 
+                DoorLinkCarverState.TrackLink(navMeshDoorLink);
+                navMeshDoorLink.Carver_Closed.enabled = navMeshDoorLink.Carver_Closed.carving;
+
                 // Add to the AiCellData and BotDoorsController
                 AddToCells(__instance.CoversData, door, navMeshDoorLink);
                 doorsController._navMeshDoorLinks.Add(navMeshDoorLink);
@@ -82,9 +87,10 @@ namespace DrakiaXYZ.Waypoints.Patches
                     doorLink.CheckAfterCreatedCarver();
                 }
 
+                DoorLinkCarverState.TrackLink(doorLink);
+
                 // Setup the closed carver so we can use it later, enable if the door is locked
-                doorLink.Carver_Closed.enabled = true;
-                doorLink.Carver_Closed.carving = (doorLink.Door.DoorState == EDoorState.Locked);
+                doorLink.Carver_Closed.enabled = doorLink.Carver_Closed.carving = (doorLink.Door.DoorState == EDoorState.Locked);
 
                 if (doorLink.Door.DoorState == EDoorState.Open) openDoors++;
                 if (doorLink.Door.DoorState == EDoorState.Shut) shutDoors++;

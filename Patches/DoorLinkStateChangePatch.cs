@@ -20,13 +20,19 @@ namespace DrakiaXYZ.Waypoints.Patches
             // Moving away from locked, disable the closed carver
             if (prevstate == EDoorState.Locked)
             {
-                __instance.Carver_Closed.carving = false;
+                __instance.Carver_Closed.enabled = __instance.Carver_Closed.carving = false;
             }
             // Moving to locked, enable the closed carver
             else if (nextstate == EDoorState.Locked)
             {
-                __instance.Carver_Closed.carving = true;
+                __instance.Carver_Closed.enabled = __instance.Carver_Closed.carving = true;
             }
+        }
+
+        [PatchPostfix]
+        public static void PatchPostfix(NavMeshDoorLink __instance)
+        {
+            DoorLinkCarverState.SynchronizeArmedCarvers(__instance);
         }
     }
 }

@@ -34,7 +34,7 @@ namespace DrakiaXYZ.Waypoints.Patches
                 // Add a NavMeshObstacle to the door
                 NavMeshObstacle navMeshObstacle = collider.gameObject.AddComponent<NavMeshObstacle>();
                 navMeshObstacle.size = collider.bounds.size;
-                navMeshObstacle.carving = true;
+                navMeshObstacle.enabled = navMeshObstacle.carving = true;
 
                 // Setup the door to disable the obstacle when it's opened
                 switchComponent.OnDoorStateChanged += (door, prevState, nextState) =>
@@ -42,11 +42,11 @@ namespace DrakiaXYZ.Waypoints.Patches
                     // Handle toggling the navmesh carver based on if the door is open or not
                     if (nextState == EDoorState.Open)
                     {
-                        navMeshObstacle.carving = false;
+                        navMeshObstacle.enabled = navMeshObstacle.carving = false;
                     }
                     else
                     {
-                        navMeshObstacle.carving = true;
+                        navMeshObstacle.enabled = navMeshObstacle.carving = true;
                     }
                 };
             });

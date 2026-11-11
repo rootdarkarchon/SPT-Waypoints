@@ -43,6 +43,8 @@ namespace DrakiaXYZ.Waypoints
                 new WaypointPatch().Enable();
                 new DoorLinkPatch().Enable();
                 new DoorLinkStateChangePatch().Enable();
+                new DoorLinkCarvePatch().Enable();
+                new DoorLinkCarveOffPatch().Enable();
                 new SwitchDoorBlockerPatch().Enable();
                 new ExfilDoorBlockerPatch().Enable();
                 new FindPathPatch().Enable();
