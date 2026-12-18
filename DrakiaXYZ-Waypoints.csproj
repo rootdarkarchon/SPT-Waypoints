@@ -6,9 +6,8 @@
     <Nullable>disable</Nullable>
     <Authors>DrakiaXYZ</Authors>
     <Copyright>Copyright © 2026 DrakiaXYZ</Copyright>
-    <AssemblyVersion>1.9.0</AssemblyVersion>
+    <AssemblyVersion>1.10.0</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
-    <InformationalVersion>$(AssemblyVersion)-localfix</InformationalVersion>
     <Configurations>Debug;Release;Package</Configurations>
     <Version>$(AssemblyVersion)</Version>
   </PropertyGroup>
