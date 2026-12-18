@@ -12,6 +12,20 @@ namespace DrakiaXYZ.Waypoints.Patches
 {
     public class WaypointPatch : ModulePatch
     {
+        /// <summary>True from a successful bundle injection until <see cref="TakeCustomNavmeshInjected"/> reads it.</summary>
+        private static bool _customNavmeshInjected;
+
+        /// <summary>
+        /// Whether this raid's NavMesh is a Waypoints bundle, and clears the flag so a later raid in which
+        /// <see cref="BotsController.Init"/> does not run (a Fika client) never sees a stale value.
+        /// </summary>
+        internal static bool TakeCustomNavmeshInjected()
+        {
+            bool injected = _customNavmeshInjected;
+            _customNavmeshInjected = false;
+            return injected;
+        }
+
         protected override MethodBase GetTargetMethod()
         {
             return AccessTools.Method(typeof(BotsController), nameof(BotsController.Init));
@@ -23,6 +37,8 @@ namespace DrakiaXYZ.Waypoints.Patches
         [PatchPrefix]
         private static void PatchPrefix(BotsController __instance, BotZone[] botZones)
         {
+            _customNavmeshInjected = false;
+
             var gameWorld = Singleton<GameWorld>.Instance;
             if (gameWorld == null)
             {
@@ -83,6 +99,7 @@ namespace DrakiaXYZ.Waypoints.Patches
 
             NavMesh.RemoveAllNavMeshData();
             NavMesh.AddNavMeshData(navMeshData);
+            _customNavmeshInjected = true;
 
             // Unload the bundle, leaving behind currently in use assets, so we can reload it next map
             bundle.Unload(false);

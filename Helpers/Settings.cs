@@ -12,6 +12,7 @@ namespace DrakiaXYZ.Waypoints.Helpers
         private const string ExportSectionTitle = "Export (Requires Debug)";
 
         public static ConfigEntry<bool> EnableCustomNavmesh;
+        public static ConfigEntry<bool> CarveEventProps;
 
         public static ConfigEntry<bool> DebugEnabled;
         public static ConfigEntry<bool> ShowNavMesh;
@@ -26,6 +27,13 @@ namespace DrakiaXYZ.Waypoints.Helpers
                 "EnableCustomNavmesh",
                 true,
                 "Whether to use custom nav meshes when available"
+                );
+
+            CarveEventProps = Config.Bind(
+                GeneralSectionTitle,
+                "CarveEventProps",
+                true,
+                "Whether to cut the solid event props (Christmas and Khorovod scenery) active in a raid out of the custom nav mesh, so bots path around them. Takes effect at the next raid start"
                 );
 
             DebugEnabled = Config.Bind(
